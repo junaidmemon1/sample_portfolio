@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex Rivera — Full-Stack Engineer & Creative Technologist. Building thoughtful digital products." />
+  <meta name="author" content="Alex Rivera" />
+  <meta property="og:title" content="Alex Rivera — Full-Stack Engineer" />
+  <meta property="og:description" content="Building thoughtful digital products at the intersection of engineering and design." />
+  <meta property="og:type" content="website" />
+  <title>Alex Rivera — Full-Stack Engineer</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Typography: Syne (display) + DM Sans (body) — deliberate, not defaults -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CURSOR FOLLOWER (desktop only)
+  ============================================================ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NOISE OVERLAY — subtle texture on backgrounds
+  ============================================================ -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="nav-header" id="navHeader">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <!-- Wordmark -->
+      <a href="#home" class="nav-logo" aria-label="Alex Rivera — Home">
+        <span class="logo-mark">AR</span>
+        <span class="logo-name">Alex Rivera</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#work" class="nav-link" data-section="work">Work</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#stack" class="nav-link" data-section="stack">Stack</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <!-- Theme toggle -->
+        <button class="btn-icon theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Resume CTA -->
+        <a href="assets/alex-rivera-resume.pdf" class="btn btn-sm btn-outline" download aria-label="Download resume PDF">
+          Résumé
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+      <ul class="mobile-links" role="list">
+        <li><a href="#work" class="mobile-link">Work</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#stack" class="mobile-link">Stack</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+        <li><a href="assets/alex-rivera-resume.pdf" class="mobile-link" download>Download Résumé</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="heroHeading">
+      <!-- Animated background grid -->
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <!-- Floating orbs -->
+      <div class="orb orb-1" aria-hidden="true"></div>
+      <div class="orb orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <!-- Availability badge -->
+        <div class="availability-badge hero-reveal" data-delay="0">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Available for new projects
+        </div>
+
+        <!-- Main heading -->
+        <h1 class="hero-heading hero-reveal" id="heroHeading" data-delay="100">
+          <span class="heading-line">Full-Stack</span>
+          <span class="heading-line heading-accent">Engineer</span>
+          <span class="heading-line heading-sub">&amp; Creative Technologist</span>
+        </h1>
+
+        <!-- Description -->
+        <p class="hero-desc hero-reveal" data-delay="200">
+          I build digital products that balance technical rigor with genuine care for the people who use them.
+          Six years shipping software at startups and scale-ups across fintech, health, and developer tools.
+        </p>
+
+        <!-- CTA row -->
+        <div class="hero-ctas hero-reveal" data-delay="300">
+          <a href="#work" class="btn btn-primary btn-lg">
+            View my work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost btn-lg">Let's talk</a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="hero-stats hero-reveal" data-delay="400">
+          <div class="stat">
+            <span class="stat-number" data-target="6">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Years shipping</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="38">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Products launched</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="12">0</span>
+            <span class="stat-label">Open source repos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MARQUEE — scrolling tech strip
+    ============================================================ -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>React</span><span aria-hidden="true">·</span>
+        <span>TypeScript</span><span aria-hidden="true">·</span>
+        <span>Node.js</span><span aria-hidden="true">·</span>
+        <span>PostgreSQL</span><span aria-hidden="true">·</span>
+        <span>Go</span><span aria-hidden="true">·</span>
+        <span>Docker</span><span aria-hidden="true">·</span>
+        <span>AWS</span><span aria-hidden="true">·</span>
+        <span>GraphQL</span><span aria-hidden="true">·</span>
+        <span>Redis</span><span aria-hidden="true">·</span>
+        <span>Terraform</span><span aria-hidden="true">·</span>
+        <span>Figma</span><span aria-hidden="true">·</span>
+        <span>Python</span><span aria-hidden="true">·</span>
+        <!-- Duplicate for seamless loop -->
+        <span>React</span><span aria-hidden="true">·</span>
+        <span>TypeScript</span><span aria-hidden="true">·</span>
+        <span>Node.js</span><span aria-hidden="true">·</span>
+        <span>PostgreSQL</span><span aria-hidden="true">·</span>
+        <span>Go</span><span aria-hidden="true">·</span>
+        <span>Docker</span><span aria-hidden="true">·</span>
+        <span>AWS</span><span aria-hidden="true">·</span>
+        <span>GraphQL</span><span aria-hidden="true">·</span>
+        <span>Redis</span><span aria-hidden="true">·</span>
+        <span>Terraform</span><span aria-hidden="true">·</span>
+        <span>Figma</span><span aria-hidden="true">·</span>
+        <span>Python</span><span aria-hidden="true">·</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         WORK / PROJECTS SECTION
+    ============================================================ -->
+    <section class="section work-section" id="work" aria-labelledby="workHeading">
+      <div class="container">
+        <!-- Section header -->
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title" id="workHeading">Projects that shipped</h2>
+          <p class="section-desc">A curated selection of products I've designed, engineered, and deployed to real users.</p>
+        </div>
+
+        <!-- Project grid -->
+        <div class="projects-grid">
+
+          <!-- PROJECT 1 — Ledger -->
+          <article class="project-card project-card--featured reveal" aria-label="Ledger project">
+            <div class="project-card-inner">
+              <!-- Preview -->
+              <div class="project-preview">
+                <div class="project-mockup mockup-ledger" aria-hidden="true">
+                  <div class="mockup-browser">
+                    <div class="browser-bar">
+                      <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                      <span class="browser-url">ledger.app/dashboard</span>
+                    </div>
+                    <div class="browser-content ledger-ui">
+                      <div class="lu-sidebar">
+                        <div class="lu-logo"></div>
+                        <div class="lu-nav-items">
+                          <div class="lu-nav-item lu-active"></div>
+                          <div class="lu-nav-item"></div>
+                          <div class="lu-nav-item"></div>
+                          <div class="lu-nav-item"></div>
+                        </div>
+                      </div>
+                      <div class="lu-main">
+                        <div class="lu-chart-area">
+                          <div class="lu-chart-bars">
+                            <div class="lu-bar" style="--h:40%"></div>
+                            <div class="lu-bar" style="--h:65%"></div>
+                            <div class="lu-bar" style="--h:50%"></div>
+                            <div class="lu-bar" style="--h:80%"></div>
+                            <div class="lu-bar" style="--h:55%"></div>
+                            <div class="lu-bar lu-bar-accent" style="--h:90%"></div>
+                            <div class="lu-bar" style="--h:70%"></div>
+                          </div>
+                        </div>
+                        <div class="lu-cards">
+                          <div class="lu-card"></div>
+                          <div class="lu-card"></div>
+                          <div class="lu-card"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Meta -->
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="tag">Fintech</span>
+                  <span class="tag">Full-Stack</span>
+                  <span class="tag">2025</span>
+                </div>
+                <h3 class="project-title">Ledger</h3>
+                <p class="project-desc">
+                  Real-time business financial dashboard processing $2.4M in daily transaction volume. Built with React, Node.js, and PostgreSQL — featuring live WebSocket updates, forecasting models, and a zero-downtime deployment pipeline.
+                </p>
+                <div class="project-impact">
+                  <div class="impact-item">
+                    <span class="impact-number">94%</span>
+                    <span class="impact-label">Faster reconciliation</span>
+                  </div>
+                  <div class="impact-item">
+                    <span class="impact-number">12k</span>
+                    <span class="impact-label">Active businesses</span>
+                  </div>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="btn btn-sm btn-primary project-cta" aria-label="View Ledger case study">
+                    Case study
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                  <a href="#" class="btn btn-sm btn-ghost" aria-label="View Ledger on GitHub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 — Pulse -->
+          <article class="project-card reveal" aria-label="Pulse Health project">
+            <div class="project-card-inner">
+              <div class="project-preview">
+                <div class="project-mockup mockup-pulse" aria-hidden="true">
+                  <div class="pulse-ui">
+                    <div class="pulse-header">
+                      <div class="pulse-avatar"></div>
+                      <div class="pulse-header-text">
+                        <div class="pulse-name"></div>
+                        <div class="pulse-sub"></div>
+                      </div>
+                    </div>
+                    <div class="pulse-chart">
+                      <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                        <polyline points="0,50 20,45 40,30 60,35 80,20 100,25 120,10 140,15 160,5 180,12 200,8" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+                        <polyline points="0,50 20,45 40,30 60,35 80,20 100,25 120,10 140,15 160,5 180,12 200,8 200,60 0,60" fill="var(--accent)" fill-opacity="0.12" stroke="none"/>
+                      </svg>
+                    </div>
+                    <div class="pulse-metrics">
+                      <div class="pulse-metric"><span>72</span><small>BPM</small></div>
+                      <div class="pulse-metric"><span>98%</span><small>SpO2</small></div>
+                      <div class="pulse-metric"><span>7.2h</span><small>Sleep</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="tag">Health Tech</span>
+                  <span class="tag">React Native</span>
+                  <span class="tag">2024</span>
+                </div>
+                <h3 class="project-title">Pulse Health</h3>
+                <p class="project-desc">
+                  Cross-platform health monitoring app connecting to wearables via Bluetooth. Aggregates biometric data, surfaces anomalies with ML-backed alerts, and shares reports with care teams via HL7 FHIR.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="btn btn-sm btn-primary project-cta" aria-label="View Pulse Health case study">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                  <a href="#" class="btn btn-sm btn-ghost" aria-label="Pulse Health on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 — Forge -->
+          <article class="project-card reveal" aria-label="Forge CLI project">
+            <div class="project-card-inner">
+              <div class="project-preview">
+                <div class="project-mockup mockup-forge" aria-hidden="true">
+                  <div class="terminal-ui">
+                    <div class="terminal-header">
+                      <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                      <span class="terminal-title">forge — bash</span>
+                    </div>
+                    <div class="terminal-body">
+                      <div class="terminal-line"><span class="t-prompt">$</span> forge init my-api</div>
+                      <div class="terminal-line t-success">✓ Scaffolded project in 1.2s</div>
+                      <div class="terminal-line"><span class="t-prompt">$</span> forge deploy --env prod</div>
+                      <div class="terminal-line t-dim">Deploying to AWS Lambda...</div>
+                      <div class="terminal-line t-success">✓ Live at api.my-api.dev</div>
+                      <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-cursor">▋</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="tag">Dev Tools</span>
+                  <span class="tag">Open Source</span>
+                  <span class="tag">2024</span>
+                </div>
+                <h3 class="project-title">Forge CLI</h3>
+                <p class="project-desc">
+                  Open-source CLI that scaffolds production-ready REST and GraphQL APIs, then deploys them to AWS or GCP in under two minutes. 2,300+ GitHub stars, 800 weekly npm downloads.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="btn btn-sm btn-primary project-cta" aria-label="View Forge CLI on npm">npm package <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                  <a href="#" class="btn btn-sm btn-ghost" aria-label="Forge CLI on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4 — Relay -->
+          <article class="project-card reveal" aria-label="Relay project">
+            <div class="project-card-inner">
+              <div class="project-preview">
+                <div class="project-mockup mockup-relay" aria-hidden="true">
+                  <div class="relay-ui">
+                    <div class="relay-channels">
+                      <div class="rc-item rc-active"></div>
+                      <div class="rc-item"></div>
+                      <div class="rc-item"></div>
+                    </div>
+                    <div class="relay-messages">
+                      <div class="relay-msg relay-msg-in">
+                        <div class="relay-bubble"></div>
+                      </div>
+                      <div class="relay-msg relay-msg-out">
+                        <div class="relay-bubble relay-bubble-out"></div>
+                      </div>
+                      <div class="relay-msg relay-msg-in">
+                        <div class="relay-bubble" style="width:60%"></div>
+                      </div>
+                      <div class="relay-typing">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="tag">SaaS</span>
+                  <span class="tag">Real-time</span>
+                  <span class="tag">2023</span>
+                </div>
+                <h3 class="project-title">Relay</h3>
+                <p class="project-desc">
+                  Team messaging platform built on WebSockets and CRDT-based collaborative editing. Supports 50,000 concurrent connections per node. Used internally at three Series B startups.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="btn btn-sm btn-primary project-cta" aria-label="View Relay case study">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                  <a href="#" class="btn btn-sm btn-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /projects-grid -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+    ============================================================ -->
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+
+        <!-- Left: portrait area -->
+        <div class="about-visual reveal">
+          <div class="portrait-wrap">
+            <!-- SVG illustration as placeholder portrait -->
+            <div class="portrait-frame">
+              <div class="portrait-initials" aria-label="Alex Rivera portrait">AR</div>
+            </div>
+            <!-- Floating accent cards -->
+            <div class="about-accent-card card-coffee" aria-hidden="true">
+              <span>☕</span> Currently in San Francisco
+            </div>
+            <div class="about-accent-card card-status" aria-hidden="true">
+              <span class="pulse-dot"></span> Open to work
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: copy -->
+        <div class="about-copy">
+          <div class="reveal">
+            <span class="section-eyebrow">About Me</span>
+            <h2 class="section-title" id="aboutHeading">Engineer who reads design books</h2>
+          </div>
+          <div class="reveal" data-delay="100">
+            <p class="about-text">
+              I'm Alex Rivera — a full-stack engineer with a design obsession. I started writing code at 14 to
+              automate RuneScape item trades (it worked), graduated in Computer Science from UC Berkeley,
+              and have spent the last six years building products people actually pay for.
+            </p>
+            <p class="about-text">
+              My sweet spot is the surface between systems and interfaces — the place where a well-designed
+              API and a well-timed animation meet. I care about performance as much as aesthetics, and I
+              treat accessibility as a baseline, not a checklist item.
+            </p>
+            <p class="about-text">
+              Right now I'm exploring the intersection of LLMs and developer tooling. Previously at
+              <strong>Stripe</strong>, <strong>Linear</strong>, and two early-stage startups that I helped
+              take from prototype to Series A.
+            </p>
+          </div>
+
+          <!-- Values -->
+          <div class="about-values reveal" data-delay="200">
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <strong>Performance-first</strong>
+                <span>Sub-100ms is the baseline, not the goal.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <strong>User-centred</strong>
+                <span>Real feedback from real people, early.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <strong>Accessible by default</strong>
+                <span>WCAG AA is the floor, not a stretch goal.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TECH STACK SECTION
+    ============================================================ -->
+    <section class="section stack-section" id="stack" aria-labelledby="stackHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Tech Stack</span>
+          <h2 class="section-title" id="stackHeading">Tools I reach for</h2>
+          <p class="section-desc">Technologies I've used in production at scale, not just tutorial projects.</p>
+        </div>
+
+        <div class="stack-categories">
+
+          <div class="stack-category reveal">
+            <h3 class="stack-cat-title">Frontend</h3>
+            <div class="stack-grid">
+              <div class="stack-item" data-skill="95">
+                <div class="stack-icon si-react" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9.861A2.139 2.139 0 1 0 12 14.139 2.139 2.139 0 1 0 12 9.861zM6.008 16.255l-.472-.12C2.018 15.246 0 13.737 0 11.996s2.018-3.25 5.536-4.139l.472-.12.133.468a23.53 23.53 0 0 0 1.363 3.578l.101.213-.101.213a23.307 23.307 0 0 0-1.363 3.578l-.133.468zM5.317 8.95c-2.674.751-4.315 1.9-4.315 3.046 0 1.145 1.641 2.294 4.315 3.046a24.95 24.95 0 0 1 1.182-3.046A24.752 24.752 0 0 1 5.317 8.95zM17.992 16.255l-.133-.468a23.257 23.257 0 0 0-1.364-3.578l-.101-.213.101-.213a23.42 23.42 0 0 0 1.364-3.578l.133-.468.473.12c3.517.889 5.535 2.398 5.535 4.139s-2.018 3.25-5.535 4.139l-.473.12zm-.491-4.259c.48 1.039.877 2.06 1.182 3.046 2.675-.752 4.315-1.901 4.315-3.046 0-1.146-1.641-2.294-4.315-3.046a24.788 24.788 0 0 1-1.182 3.046zM5.31 8.345l-.133-.468C4.948 5.045 5.487 3.324 6.692 2.6c1.206-.725 2.938-.197 4.855 1.361l.37.307-.307.37a23.493 23.493 0 0 0-2.405 3.025l-.123.19-.224.023a23.276 23.276 0 0 0-3.568.667l-.468.133-.502-.331zm1.506-5.208c-.683 0-1.21.133-1.53.328-.956.575-1.304 2.035-.948 4.054a24.78 24.78 0 0 1 3.054-.595 24.lxx 24.479 0 0 1 2.05-2.563c-1.011-.861-1.95-1.224-2.626-1.224zM19.1 8.345l-.468-.133a23.479 23.479 0 0 0-3.569-.667l-.224-.023-.12-.19a23.775 23.775 0 0 0-2.408-3.025l-.307-.37.37-.307C14.374 2.403 16.105 1.875 17.308 2.6c1.205.724 1.744 2.445 1.518 5.277l-.133.468h-.593zm-4.049-1.524a24.78 24.78 0 0 1 3.054.595c.356-2.02.009-3.479-.948-4.054-.693-.417-1.659-.344-2.749.22A24.661 24.661 0 0 1 16.416 6.14l-.365-1.319zM5.31 15.655l.502-.331.468.133a23.479 23.479 0 0 0 3.569.667l.224.023.12.19a23.771 23.771 0 0 0 2.408 3.025l.307.37-.37.307c-1.918 1.558-3.65 2.085-4.855 1.361-1.205-.724-1.744-2.445-1.518-5.277l.133-.468h-.001-.587zm1.24.98c-.357 2.02-.009 3.479.948 4.054.693.417 1.659.344 2.749-.22a24.647 24.647 0 0 1-2.042-2.565 24.49 24.49 0 0 1-1.655-1.269zm13.54-.98l.133.468c.226 2.832-.312 4.553-1.518 5.277-1.205.724-2.937.197-4.855-1.361l-.37-.307.307-.37a23.51 23.51 0 0 0 2.405-3.025l.123-.19.224-.023a23.475 23.475 0 0 0 3.568-.667l.468-.133.515.331zm-1.506 1.524a24.78 24.78 0 0 1-3.054.595 24.657 24.657 0 0 1-2.05 2.563c1.011.861 1.95 1.224 2.626 1.224.683 0 1.21-.133 1.53-.328.956-.575 1.304-2.035.948-4.054z"/></svg>
+                </div>
+                <span class="stack-name">React</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+              </div>
+              <div class="stack-item" data-skill="92">
+                <div class="stack-icon si-ts" aria-hidden="true">TS</div>
+                <span class="stack-name">TypeScript</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div>
+              </div>
+              <div class="stack-item" data-skill="80">
+                <div class="stack-icon si-next" aria-hidden="true">N↑</div>
+                <span class="stack-name">Next.js</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+              </div>
+              <div class="stack-item" data-skill="88">
+                <div class="stack-icon si-css" aria-hidden="true">CSS</div>
+                <span class="stack-name">CSS / Animation</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-category reveal" data-delay="100">
+            <h3 class="stack-cat-title">Backend</h3>
+            <div class="stack-grid">
+              <div class="stack-item">
+                <div class="stack-icon si-node" aria-hidden="true">JS</div>
+                <span class="stack-name">Node.js</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:94%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-go" aria-hidden="true">Go</div>
+                <span class="stack-name">Go</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-python" aria-hidden="true">Py</div>
+                <span class="stack-name">Python</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-gql" aria-hidden="true">GQL</div>
+                <span class="stack-name">GraphQL</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-category reveal" data-delay="200">
+            <h3 class="stack-cat-title">Infrastructure</h3>
+            <div class="stack-grid">
+              <div class="stack-item">
+                <div class="stack-icon si-aws" aria-hidden="true">AWS</div>
+                <span class="stack-name">AWS</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:87%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-docker" aria-hidden="true">🐳</div>
+                <span class="stack-name">Docker / K8s</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:83%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-pg" aria-hidden="true">PG</div>
+                <span class="stack-name">PostgreSQL</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+              </div>
+              <div class="stack-item">
+                <div class="stack-icon si-redis" aria-hidden="true">R</div>
+                <span class="stack-name">Redis</span>
+                <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /stack-categories -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE / TIMELINE
+    ============================================================ -->
+    <section class="section experience-section" id="experience" aria-labelledby="expHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Experience</span>
+          <h2 class="section-title" id="expHeading">Where I've worked</h2>
+        </div>
+
+        <ol class="timeline" aria-label="Work history">
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Senior Full-Stack Engineer</h3>
+                  <span class="timeline-company">Stripe</span>
+                </div>
+                <span class="timeline-period">2023 — Present</span>
+              </div>
+              <p class="timeline-desc">Led development of the Stripe Dashboard's data visualization layer, serving 3M+ merchants. Reduced initial load time by 41% through code-splitting and edge caching strategies.</p>
+              <div class="timeline-tags">
+                <span class="tag tag-sm">React</span>
+                <span class="tag tag-sm">TypeScript</span>
+                <span class="tag tag-sm">Go</span>
+                <span class="tag tag-sm">AWS</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal" data-delay="100">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Full-Stack Engineer</h3>
+                  <span class="timeline-company">Linear</span>
+                </div>
+                <span class="timeline-period">2021 — 2023</span>
+              </div>
+              <p class="timeline-desc">Core contributor to Linear's real-time sync engine. Designed the offline-first conflict resolution system now used by 50,000+ teams worldwide.</p>
+              <div class="timeline-tags">
+                <span class="tag tag-sm">TypeScript</span>
+                <span class="tag tag-sm">CRDTs</span>
+                <span class="tag tag-sm">WebSockets</span>
+                <span class="tag tag-sm">PostgreSQL</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal" data-delay="200">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Software Engineer</h3>
+                  <span class="timeline-company">Meridian Health (Startup)</span>
+                </div>
+                <span class="timeline-period">2019 — 2021</span>
+              </div>
+              <p class="timeline-desc">Employee #4. Built the core patient data pipeline and provider portal from scratch. Helped the company reach Series A ($8M) and scale to 40,000 patients.</p>
+              <div class="timeline-tags">
+                <span class="tag tag-sm">Node.js</span>
+                <span class="tag tag-sm">React</span>
+                <span class="tag tag-sm">HL7 FHIR</span>
+                <span class="tag tag-sm">GCP</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal" data-delay="300">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">B.S. Computer Science</h3>
+                  <span class="timeline-company">UC Berkeley</span>
+                </div>
+                <span class="timeline-period">2015 — 2019</span>
+              </div>
+              <p class="timeline-desc">Graduated with honours. Thesis on distributed consensus algorithms. Teaching assistant for CS61B (Data Structures) for two semesters.</p>
+              <div class="timeline-tags">
+                <span class="tag tag-sm">Algorithms</span>
+                <span class="tag tag-sm">Distributed Systems</span>
+                <span class="tag tag-sm">ML</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+    ============================================================ -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testiHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Testimonials</span>
+          <h2 class="section-title" id="testiHeading">What people say</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card reveal">
+            <p>"Alex has a rare ability to talk engineering tradeoffs with CTOs in the morning and then translate them into pixel-perfect interfaces by afternoon. He's one of the most complete builders I've worked with."</p>
+            <footer>
+              <div class="testi-avatar" aria-hidden="true">SK</div>
+              <div>
+                <cite class="testi-name">Sara Kim</cite>
+                <span class="testi-role">CTO at Meridian Health</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal" data-delay="100">
+            <p>"The sync engine Alex built at Linear handles millions of operations per day with zero data loss. He made extraordinarily hard problems look straightforward."</p>
+            <footer>
+              <div class="testi-avatar" aria-hidden="true">JL</div>
+              <div>
+                <cite class="testi-name">James Lau</cite>
+                <span class="testi-role">Eng Lead, Linear</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal" data-delay="200">
+            <p>"Alex rewrote our dashboard's rendering pipeline and we went from 4.2s to 890ms on cold load. He did it in three weeks without breaking a single existing feature."</p>
+            <footer>
+              <div class="testi-avatar" aria-hidden="true">MP</div>
+              <div>
+                <cite class="testi-name">Maya Patel</cite>
+                <span class="testi-role">Product Lead, Stripe</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+    ============================================================ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <div class="contact-copy">
+            <span class="section-eyebrow">Get in Touch</span>
+            <h2 class="section-title" id="contactHeading">Let's build something together</h2>
+            <p class="contact-desc">
+              I'm currently open to senior/lead engineering roles, technical co-founder opportunities,
+              and interesting consulting engagements. If you've got a hard problem, I'd love to hear about it.
+            </p>
+            <div class="contact-details">
+              <a href="mailto:alex@alexrivera.dev" class="contact-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                alex@alexrivera.dev
+              </a>
+              <a href="https://github.com/alexrivera" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                github.com/alexrivera
+              </a>
+              <a href="https://linkedin.com/in/alexrivera" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                linkedin.com/in/alexrivera
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div class="contact-form-wrap">
+            <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-group">
+                <label for="name" class="form-label">Your name</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Jane Smith" autocomplete="name" required aria-required="true" />
+                <span class="form-error" id="nameError" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="jane@company.com" autocomplete="email" required aria-required="true" />
+                <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="project" class="form-label">What's on your mind?</label>
+                <textarea id="project" name="project" class="form-input form-textarea" placeholder="Tell me about your project, idea, or role..." rows="4" required aria-required="true"></textarea>
+                <span class="form-error" id="projectError" role="alert" aria-live="polite"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">
+                <span class="btn-text">Send message</span>
+                <span class="btn-loading" aria-hidden="true">Sending…</span>
+                <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Message sent! I'll reply within 48 hours.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">AR</span>
+        <span class="footer-tagline">Engineered with care in San Francisco</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://github.com/alexrivera" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/alexrivera" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://twitter.com/alexrivera_dev" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footerYear">2026</span> Alex Rivera. Built with vanilla HTML, CSS &amp; JS. No frameworks required.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/counter.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

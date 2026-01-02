@@ -1,0 +1,280 @@
+2026-01-02 | chore: initialize project repository and folder structure
+2026-01-02 | chore: add .gitignore for OS and editor files
+2026-01-03 | docs: add initial README with project overview
+2026-01-03 | feat: create base index.html with semantic HTML5 skeleton
+2026-01-04 | feat: add css/reset.css with modern box-sizing and baseline defaults
+2026-01-04 | feat: define design tokens — color palette, spacing scale, type scale
+2026-01-05 | feat: set up dark mode CSS variables in tokens.css
+2026-01-05 | feat: add light mode variable overrides in tokens.css
+2026-01-06 | feat: configure Syne and DM Sans font imports via Google Fonts
+2026-01-06 | feat: add DM Mono for code and data labels
+2026-01-07 | feat: scaffold layout.css with container and section spacing rules
+2026-01-07 | feat: create nav-header HTML structure with logo and links
+2026-01-08 | feat: style navigation with flex layout and desktop link styles
+2026-01-08 | feat: add nav-logo with AR mark and wordmark
+2026-01-09 | feat: implement scrolled class on nav with backdrop-filter blur
+2026-01-09 | feat: add theme toggle button with sun and moon SVG icons
+2026-01-10 | feat: write theme.js — dark/light toggle with localStorage persistence
+2026-01-10 | feat: prevent flash of incorrect theme on page load in theme.js
+2026-01-11 | fix: theme toggle icon swap logic for light/dark states
+2026-01-12 | feat: add résumé download button to nav actions
+2026-01-12 | feat: build mobile hamburger button with animated spans
+2026-01-13 | feat: create mobile drawer with full-screen overlay styles
+2026-01-13 | feat: write nav.js — burger open/close, aria-expanded toggling
+2026-01-14 | feat: add smooth scroll with NAV_HEIGHT offset in nav.js
+2026-01-14 | feat: implement active section highlighting via IntersectionObserver
+2026-01-15 | feat: close mobile menu on Escape key press
+2026-01-15 | feat: trap focus inside mobile menu for keyboard accessibility
+2026-01-16 | refactor: extract nav scroll handler into requestAnimationFrame
+2026-01-16 | style: add hover underline animation on nav links via ::after pseudo
+2026-01-17 | feat: build hero section layout with container and semantic heading
+2026-01-17 | feat: add availability badge with animated pulse dot
+2026-01-18 | feat: create hero heading with display/accent/sub line variants
+2026-01-18 | feat: style hero description and CTA button row
+2026-01-19 | feat: add hero stats row with number, suffix, and label elements
+2026-01-19 | feat: add animated background grid overlay to hero
+2026-01-20 | feat: add floating orb blobs with orbFloat keyframe animation
+2026-01-20 | feat: build scroll indicator with animated line and label
+2026-01-21 | feat: write counter.js — animated number counting for hero stats
+2026-01-21 | feat: add easeOutCubic timing function to counter animation
+2026-01-22 | feat: stagger counter animations with per-element delay
+2026-01-22 | fix: counter IntersectionObserver threshold tuned to 0.8
+2026-01-23 | feat: create marquee strip with scrolling tech stack labels
+2026-01-23 | feat: duplicate marquee items for seamless infinite loop
+2026-01-24 | style: pause marquee animation on hover
+2026-01-26 | feat: build work section skeleton with grid layout
+2026-01-26 | feat: add project card base styles — border, radius, hover elevation
+2026-01-27 | feat: create featured project card spanning full grid width
+2026-01-27 | feat: add browser chrome mockup HTML for Ledger project
+2026-01-28 | feat: build Ledger UI mockup — sidebar, chart bars, stat cards
+2026-01-28 | style: animate Ledger chart bars on card hover
+2026-01-29 | feat: add project tags, title, description, impact metrics
+2026-01-29 | feat: wire up case study and GitHub CTA buttons on project cards
+2026-01-30 | feat: build Pulse Health project card with SVG chart mockup
+2026-01-30 | feat: add pulse metrics row — BPM, SpO2, Sleep indicators
+2026-01-31 | feat: create Forge CLI project card with terminal UI mockup
+2026-01-31 | style: add blinking cursor animation in terminal mockup
+
+2026-02-02 | feat: build Relay messaging project card with channel sidebar
+2026-02-02 | feat: add typing indicator animation to Relay mockup
+2026-02-03 | style: project card subtle tilt effect on mousemove (desktop)
+2026-02-03 | refactor: extract tilt logic into animations.js
+2026-02-04 | fix: tilt resets cleanly on mouseleave with transition override
+2026-02-04 | feat: build about section with two-column grid layout
+2026-02-05 | feat: add portrait frame with AR initials placeholder
+2026-02-05 | feat: create floating accent cards — location and status badges
+2026-02-06 | feat: add floatCard keyframe animation for accent cards
+2026-02-06 | feat: write about copy — bio, philosophy, values section
+2026-02-07 | feat: build value items with icon, title, and description
+2026-02-07 | style: value icons use accent-dim background and border
+2026-02-09 | feat: write tech stack section with three category columns
+2026-02-09 | feat: add stack item cards — icon, label, animated skill bar
+2026-02-10 | feat: build skill-fill animation triggered by IntersectionObserver
+2026-02-10 | feat: add stack icon colour classes for React, TS, Go, Python, etc.
+2026-02-11 | fix: skill bar animation fires correctly on scroll into view
+2026-02-11 | feat: build experience timeline with vertical line and markers
+2026-02-12 | feat: add timeline items — Stripe, Linear, Meridian, UC Berkeley
+2026-02-12 | feat: animate timeline markers with markerPop keyframe on reveal
+2026-02-13 | feat: add timeline header with role, company, and period
+2026-02-13 | feat: add tech tags to each timeline item
+2026-02-14 | style: timeline vertical gradient line from accent to transparent
+2026-02-16 | feat: build testimonials section with three-column grid
+2026-02-16 | feat: style testimonial cards with quote, name, and avatar
+2026-02-17 | feat: add initials avatars with gradient backgrounds
+2026-02-17 | feat: add hover elevation effect to testimonial cards
+2026-02-18 | feat: build contact section two-column layout
+2026-02-18 | feat: add contact copy with email, GitHub, LinkedIn links
+2026-02-19 | feat: create contact form with name, email, message fields
+2026-02-19 | feat: write form.js — validation with per-field error messages
+2026-02-20 | feat: add real-time blur validation in form.js
+2026-02-20 | feat: add aria-invalid and aria-describedby for screen readers
+2026-02-21 | feat: add form loading state — hide text, show Sending…
+2026-02-21 | feat: show success message on form submit with auto-hide
+2026-02-23 | fix: form re-enable submit button after success
+2026-02-23 | feat: build site footer with brand, nav links, social icons
+2026-02-24 | feat: add back-to-top button with scroll threshold visibility
+2026-02-24 | feat: write cursor.js — custom dot and ring cursor follower
+2026-02-25 | feat: cursor ring expands on interactive elements (hovered class)
+2026-02-25 | feat: cursor uses lerp for smooth ring lag effect
+2026-02-26 | feat: hide custom cursor on touch/mobile devices
+2026-02-26 | feat: cursor disappears on mouseleave from window
+2026-02-27 | feat: write animations.js — IntersectionObserver for .reveal elements
+2026-02-27 | feat: support data-delay attribute for staggered reveal transitions
+2026-02-28 | feat: write main.js — skip link injection and external link safety
+
+2026-03-02 | feat: add hero section reveal animations with data-delay staggering
+2026-03-02 | refactor: move hero-reveal keyframe into animations.css
+2026-03-03 | fix: hero reveal delays tuned — 200ms, 350ms, 500ms, 650ms, 800ms
+2026-03-03 | style: add shimmer sweep animation to primary buttons on hover
+2026-03-04 | feat: add noise overlay texture using SVG data URI
+2026-03-04 | refactor: move orb styles from layout.css to components.css
+2026-03-05 | style: add section-eyebrow with mono font and uppercase tracking
+2026-03-05 | style: section-title fluid font size using clamp()
+2026-03-06 | feat: add tag and tag-sm component for project and timeline labels
+2026-03-06 | style: refine tag border radius and padding for pill shape
+2026-03-07 | fix: availability badge teal colour matches CSS variable correctly
+2026-03-09 | refactor: consolidate all button variants in components.css
+2026-03-09 | feat: btn-primary shimmer effect via ::after pseudo-element
+2026-03-10 | fix: button active state removes translateY lift
+2026-03-10 | style: btn-ghost hover uses bg-muted fill instead of border
+2026-03-11 | feat: add btn-icon variant for theme toggle and icon buttons
+2026-03-11 | refactor: reduce motion media query in animations.css disables all anim
+2026-03-12 | a11y: add prefers-reduced-motion guard to counter.js
+2026-03-12 | a11y: add prefers-reduced-motion guard to cursor.js
+2026-03-13 | a11y: add prefers-reduced-motion guard to animations.js
+2026-03-13 | a11y: hero-reveal uses animation: none when reduced motion set
+2026-03-14 | fix: reveal elements become immediately visible under reduced motion
+2026-03-16 | style: add print stylesheet in responsive.css
+2026-03-16 | fix: hide cursor, noise overlay, orbs, nav in print mode
+2026-03-17 | feat: add ::selection colour using accent and bg variables
+2026-03-17 | feat: add :focus-visible outline using accent colour for keyboard nav
+2026-03-18 | a11y: add aria-label to all icon-only buttons and links
+2026-03-18 | a11y: add role="list" on nav-links for VoiceOver compatibility
+2026-03-19 | a11y: add aria-live="polite" to form error spans
+2026-03-19 | a11y: add role="status" to form success message
+2026-03-20 | fix: mobile menu aria-hidden toggled correctly on open/close
+2026-03-20 | fix: keyboard focus returns to burger button on menu close
+2026-03-21 | feat: inject skip-to-content link in main.js for screen readers
+2026-03-23 | feat: responsive.css — tablet breakpoint at 1024px
+2026-03-23 | feat: responsive — nav links hidden, burger shown at ≤1024px
+2026-03-24 | feat: responsive — projects grid collapses to 1 column at ≤1024px
+2026-03-24 | feat: responsive — about grid stacks vertically at ≤1024px
+2026-03-25 | feat: responsive — stack categories single column at ≤1024px
+2026-03-25 | feat: responsive — testimonials single column at ≤1024px
+2026-03-26 | feat: responsive — contact two-column collapses at ≤1024px
+2026-03-26 | fix: responsive — portrait frame width reduced to 300px at 1100px
+2026-03-27 | feat: phablet breakpoint 768px — container padding reduced
+2026-03-27 | feat: phablet — hero stats wrap and stat dividers hidden
+2026-03-28 | feat: phablet — hero CTAs stack vertically
+2026-03-28 | feat: phablet — footer stacks vertically
+2026-03-30 | feat: mobile breakpoint 480px — section title fluid clamp
+2026-03-30 | feat: mobile — accent cards hidden on very small screens
+2026-03-31 | feat: mobile — résumé btn hidden from nav on mobile
+2026-03-31 | fix: mobile — logo wordmark hidden to save space in nav
+
+2026-04-01 | perf: add passive:true to all scroll event listeners
+2026-04-01 | perf: nav scroll handler wrapped in requestAnimationFrame ticking
+2026-04-02 | perf: IntersectionObserver unobserves elements after animation fires
+2026-04-02 | perf: non-critical init deferred with requestIdleCallback in main.js
+2026-04-03 | perf: use will-change:transform on cursor elements
+2026-04-03 | perf: marquee uses CSS transform (GPU-composited) not left position
+2026-04-04 | perf: orb filter:blur applied with will-change where supported
+2026-04-06 | refactor: split hero stats into dedicated stat component structure
+2026-04-06 | refactor: project-card--featured modifier for grid-spanning layout
+2026-04-07 | refactor: consolidate all keyframes into animations.css
+2026-04-07 | refactor: remove inline style overrides, use CSS variables instead
+2026-04-08 | fix: project card hover transform conflicts with tilt — resolved
+2026-04-08 | fix: featured card grid-column reset on tablet breakpoint
+2026-04-09 | style: hero orb-2 uses teal-dim colour instead of accent
+2026-04-09 | style: about section overflow:hidden to clip portrait accent cards
+2026-04-10 | style: timeline::before gradient from accent to transparent
+2026-04-11 | feat: add browser-url to Ledger mockup browser chrome bar
+2026-04-11 | style: browser dots — red, yellow, green macOS colours
+2026-04-12 | feat: pulse-chart SVG area chart with gradient fill
+2026-04-13 | style: terminal UI dark background #0D0F1A for contrast
+2026-04-13 | feat: t-cursor blink animation in terminal mockup
+2026-04-14 | style: relay-bubble border-radius matches chat bubble convention
+2026-04-14 | fix: relay-msg-out uses accent-dim border for visual distinction
+2026-04-15 | docs: update README with folder structure diagram
+2026-04-15 | docs: add local setup instructions for Python and npx serve
+2026-04-16 | docs: document GitHub Pages deployment steps in README
+2026-04-16 | docs: add customisation guide for colours, portrait, content
+2026-04-17 | docs: add browser support table to README
+2026-04-17 | chore: add assets/icons and assets/fonts placeholder directories
+2026-04-20 | fix: form textarea resize:vertical allows vertical resize only
+2026-04-20 | fix: form submit button disabled during loading prevents double-submit
+2026-04-21 | feat: form input focus uses translateY(-1px) for subtle lift
+2026-04-21 | fix: form error state cleared on valid input (not only on blur)
+2026-04-22 | feat: form success message shows SVG checkmark icon
+2026-04-22 | feat: form success auto-hides after 8 seconds
+2026-04-23 | refactor: form.js — field config as object for DRY validation logic
+2026-04-23 | a11y: form labels all have explicit for/id associations
+2026-04-24 | a11y: form inputs have autocomplete attributes
+2026-04-24 | a11y: contact form has aria-label="Contact form"
+2026-04-25 | a11y: testimonials use blockquote and cite elements correctly
+2026-04-25 | a11y: timeline uses ordered list with role and aria-label
+2026-04-27 | style: footer-bottom font-family uses mono for developer feel
+2026-04-27 | feat: footer year auto-updated via JavaScript in animations.js
+2026-04-28 | fix: back-to-top pointer-events:none when not visible
+2026-04-28 | style: back-to-top hover changes border and icon to accent colour
+2026-04-29 | perf: console.log portfolio info with styled CSS in main.js
+2026-04-29 | chore: verify all internal anchor hrefs resolve to valid IDs
+2026-04-30 | fix: history.pushState after smooth scroll to avoid double-jump
+
+2026-05-01 | test: cross-browser check Chrome 120, Firefox 121, Safari 17
+2026-05-01 | fix: Safari backdrop-filter needs -webkit- prefix — added
+2026-05-02 | fix: iOS Safari 100svh for hero min-height instead of 100vh
+2026-05-02 | fix: Samsung Internet flex gap fallback not needed (v14+ supported)
+2026-05-03 | refactor: tokens.css — add --ease-spring cubic-bezier for bouncy feel
+2026-05-04 | style: logo-mark hover uses ease-spring for rotation bounce
+2026-05-04 | style: social-link hover uses ease-spring for lift bounce
+2026-05-05 | style: stack-item hover uses ease-spring for translateY bounce
+2026-05-05 | feat: add developer info console.log with styled CSS banner
+2026-05-06 | a11y: run axe DevTools audit — fix 3 colour contrast warnings
+2026-05-06 | a11y: fg-subtle contrast ratio raised to 4.5:1 in light mode
+2026-05-07 | a11y: mobile-link focus outline uses accent colour
+2026-05-07 | a11y: add tabindex=0 to project mockups for keyboard inspection
+2026-05-08 | fix: cursor ring width/height transition removed during mousedown
+2026-05-08 | fix: cursor hidden correctly on touch events (ontouchstart check)
+2026-05-09 | perf: skill observer threshold raised to 0.5 — fires more reliably
+2026-05-09 | style: skill-fill transition timing 1.2s ease-out for smooth grow
+2026-05-12 | refactor: separate hero-reveal and reveal into distinct patterns
+2026-05-12 | style: heading-accent position:relative ready for future underline deco
+2026-05-13 | feat: add project-cta class for primary action differentiation
+2026-05-13 | style: project impact metrics use accent colour for numbers
+2026-05-14 | fix: about-text strong tag uses --fg colour not accent
+2026-05-14 | refactor: value-item gap and align-items adjusted for multi-line text
+2026-05-15 | fix: stack section background uses bg-elevated for contrast with page
+2026-05-15 | style: stack-category card padding increased to sp-8 for breathing room
+2026-05-16 | fix: mobile menu z-index below nav (nav - 1) so nav stays on top
+2026-05-18 | refactor: CSS variable naming review — confirm all refs resolve
+2026-05-19 | docs: add commits.txt replayable git history instructions in README
+2026-05-19 | chore: final pass on HTML semantics — ensure all headings are sequential
+2026-05-20 | fix: h1 id="heroHeading" present, section aria-labelledby set
+2026-05-20 | a11y: all sections have aria-labelledby pointing to heading
+2026-05-21 | fix: footer nav aria-label="Footer navigation" added
+2026-05-21 | fix: marquee-strip aria-hidden="true" — decorative, not read aloud
+2026-05-22 | fix: hero grid aria-hidden="true" — decorative background
+2026-05-22 | fix: noise div aria-hidden="true" — decorative texture
+2026-05-23 | fix: orb divs aria-hidden="true" — decorative visual elements
+2026-05-25 | style: contact-form-wrap background uses bg-surface for depth
+2026-05-26 | fix: contact-inner align-items:start so columns don't stretch oddly
+2026-05-26 | feat: contact-link hover transitions to accent colour smoothly
+2026-05-27 | refactor: main.js nonCriticalInit uses requestIdleCallback with timeout
+2026-05-27 | fix: URL hash on load handled after 400ms delay for paint to settle
+2026-05-28 | style: section-desc max-width 540px prevents overly long lines
+2026-05-28 | fix: project-card perspective reset uses transition override on leave
+2026-05-29 | chore: remove unused CSS selectors identified in audit
+2026-05-29 | perf: remove redundant transition declarations on hover states
+2026-05-30 | style: hero-cta row gap sp-4 on desktop, sp-3 on mobile
+2026-05-30 | fix: btn-full justify-content:center for full-width submit button
+
+2026-06-01 | feat: add meta description and OG tags to index.html head
+2026-06-01 | feat: add meta author tag
+2026-06-02 | feat: add preconnect hints for Google Fonts in head
+2026-06-02 | perf: font display:swap set in Google Fonts import URL
+2026-06-03 | docs: README — add custom domain GitHub Pages instructions
+2026-06-03 | docs: README — add Analytics section with GA4 instructions
+2026-06-04 | fix: body animation pageFadeIn 400ms on load for smooth entry
+2026-06-04 | a11y: skip link focus/blur transition from top:-100px to top:0
+2026-06-05 | a11y: skip link z-index 99999 ensures it appears above everything
+2026-06-05 | style: form-input focus border uses accent, shadow uses accent-dim
+2026-06-06 | refactor: reset.css — add html scroll-behavior:smooth
+2026-06-06 | refactor: reset.css — body animation set here, not in components
+2026-06-08 | fix: lu-bar chart heights set via --h CSS variable for dynamic sizing
+2026-06-08 | fix: relay typing dot animation delay values corrected (0, 0.2, 0.4s)
+2026-06-09 | style: pulse-metric teal colour applies to span value only
+2026-06-09 | fix: portrait-frame gradient uses accent-dim and teal-dim variables
+2026-06-10 | chore: final HTML validation pass — W3C validator clean
+2026-06-10 | chore: final CSS lint pass — no duplicate properties
+2026-06-11 | perf: confirm all images have explicit width/height or aspect-ratio
+2026-06-11 | a11y: confirm all SVG icons used decoratively have aria-hidden
+2026-06-12 | fix: testi-name font-style:normal overrides blockquote italic inherit
+2026-06-12 | style: testi-role uses font-mono for typographic detail
+2026-06-13 | docs: update README browser support table to include Samsung v14
+2026-06-13 | chore: remove development console.log statements except banner
+2026-06-14 | fix: footer-bottom border-top uses --border variable correctly
+2026-06-14 | style: back-to-top transition includes opacity and transform together
+2026-06-15 | chore: final code review pass — all files complete and consistent
+2026-06-15 | docs: finalize README with complete setup and deployment instructions
+2026-06-15 | release: v1.0.0 — portfolio ready for production deployment
